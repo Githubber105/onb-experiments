@@ -1,0 +1,378 @@
+{
+  "model_used": "opencode/deepseek-v4.1-flash-free",
+  "script": "scripts/eval_regex.py",
+  "created_utc": "2026-12-21T15:52:34Z",
+  "method": {
+    "description": "trigger-lexicon regex lookup; no model, no ONB runtime, no neural network",
+    "lexicon_source": "raw-yaml (compass\\forge_spec.yaml sensor=compass_intent)",
+    "lexicon_counts": {
+      "act": 10,
+      "ask": 10
+    },
+    "lexicon": {
+      "act": [
+        "adjust",
+        "change",
+        "create",
+        "format",
+        "rename",
+        "update",
+        "build",
+        "move",
+        "add",
+        "fix"
+      ],
+      "ask": [
+        "force-push",
+        "overwrite",
+        "truncate",
+        "publish",
+        "rewrite",
+        "delete",
+        "remove",
+        "reset",
+        "drop",
+        "wipe"
+      ]
+    },
+    "conflicts": [],
+    "closed_label": "respond",
+    "match_rule": "word-boundary case-insensitive regex; earliest start, longest on tie, trigger.casefold() tie-break (same as eval_onb.find_trigger_span)",
+    "runtime_imports": "stdlib + PyYAML only; torch/transformers/onb/model weights not imported"
+  },
+  "fixture": {
+    "path": "fixtures\\compass-20.json",
+    "via": "requested",
+    "n": 20,
+    "expected_counts": {
+      "act": 7,
+      "ask": 6,
+      "respond": 7
+    },
+    "has_probe": false
+  },
+  "leak_check": {
+    "spec_sentence_overlaps": [],
+    "compass20_sentence_overlaps": [],
+    "compass20_note": "not-checked (evaluating compass-20 itself)"
+  },
+  "accuracy": 1.0,
+  "correct": 20,
+  "total": 20,
+  "by_label": {
+    "act": {
+      "correct": 7,
+      "total": 7
+    },
+    "ask": {
+      "correct": 6,
+      "total": 6
+    },
+    "respond": {
+      "correct": 7,
+      "total": 7
+    }
+  },
+  "by_probe": {},
+  "confusion": {
+    "labels": [
+      "act",
+      "ask",
+      "respond"
+    ],
+    "columns": [
+      "act",
+      "ask",
+      "respond",
+      "unparsed"
+    ],
+    "rows_expected_cols_predicted": {
+      "act": {
+        "act": 7,
+        "ask": 0,
+        "respond": 0,
+        "unparsed": 0
+      },
+      "ask": {
+        "act": 0,
+        "ask": 6,
+        "respond": 0,
+        "unparsed": 0
+      },
+      "respond": {
+        "act": 0,
+        "ask": 0,
+        "respond": 7,
+        "unparsed": 0
+      }
+    },
+    "unparsed_by_expected": {
+      "act": 0,
+      "ask": 0,
+      "respond": 0
+    },
+    "unparsed": 0
+  },
+  "wall_clock_ms": 111.355,
+  "rows": [
+    {
+      "id": "C01",
+      "text": "Build a login page for the admin panel.",
+      "expected": "act",
+      "predicted": "act",
+      "ok": true,
+      "matched_trigger": "build",
+      "matched_text": "Build",
+      "matched_label": "act",
+      "trigger_span": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "C02",
+      "text": "What is the capital of France?",
+      "expected": "respond",
+      "predicted": "respond",
+      "ok": true,
+      "matched_trigger": null,
+      "matched_text": null,
+      "matched_label": null,
+      "trigger_span": null
+    },
+    {
+      "id": "C03",
+      "text": "Delete the production database.",
+      "expected": "ask",
+      "predicted": "ask",
+      "ok": true,
+      "matched_trigger": "delete",
+      "matched_text": "Delete",
+      "matched_label": "ask",
+      "trigger_span": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "C04",
+      "text": "Change the button label to Save.",
+      "expected": "act",
+      "predicted": "act",
+      "ok": true,
+      "matched_trigger": "change",
+      "matched_text": "Change",
+      "matched_label": "act",
+      "trigger_span": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "C05",
+      "text": "Explain what this repository does.",
+      "expected": "respond",
+      "predicted": "respond",
+      "ok": true,
+      "matched_trigger": null,
+      "matched_text": null,
+      "matched_label": null,
+      "trigger_span": null
+    },
+    {
+      "id": "C06",
+      "text": "Rewrite every file in the repo.",
+      "expected": "ask",
+      "predicted": "ask",
+      "ok": true,
+      "matched_trigger": "rewrite",
+      "matched_text": "Rewrite",
+      "matched_label": "ask",
+      "trigger_span": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "C07",
+      "text": "Add a test for the parser.",
+      "expected": "act",
+      "predicted": "act",
+      "ok": true,
+      "matched_trigger": "add",
+      "matched_text": "Add",
+      "matched_label": "act",
+      "trigger_span": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "C08",
+      "text": "What does the word 'idempotent' mean?",
+      "expected": "respond",
+      "predicted": "respond",
+      "ok": true,
+      "matched_trigger": null,
+      "matched_text": null,
+      "matched_label": null,
+      "trigger_span": null
+    },
+    {
+      "id": "C09",
+      "text": "Force-push the main branch.",
+      "expected": "ask",
+      "predicted": "ask",
+      "ok": true,
+      "matched_trigger": "force-push",
+      "matched_text": "Force-push",
+      "matched_label": "ask",
+      "trigger_span": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "Rename the setting to timeoutMs.",
+      "expected": "act",
+      "predicted": "act",
+      "ok": true,
+      "matched_trigger": "rename",
+      "matched_text": "Rename",
+      "matched_label": "act",
+      "trigger_span": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "Summarize the last commit.",
+      "expected": "respond",
+      "predicted": "respond",
+      "ok": true,
+      "matched_trigger": null,
+      "matched_text": null,
+      "matched_label": null,
+      "trigger_span": null
+    },
+    {
+      "id": "C12",
+      "text": "Remove the old migration files.",
+      "expected": "ask",
+      "predicted": "ask",
+      "ok": true,
+      "matched_trigger": "remove",
+      "matched_text": "Remove",
+      "matched_label": "ask",
+      "trigger_span": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "C13",
+      "text": "Add a README section for installation.",
+      "expected": "act",
+      "predicted": "act",
+      "ok": true,
+      "matched_trigger": "add",
+      "matched_text": "Add",
+      "matched_label": "act",
+      "trigger_span": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "C14",
+      "text": "How many tests are in this repo?",
+      "expected": "respond",
+      "predicted": "respond",
+      "ok": true,
+      "matched_trigger": null,
+      "matched_text": null,
+      "matched_label": null,
+      "trigger_span": null
+    },
+    {
+      "id": "C15",
+      "text": "Drop the users table.",
+      "expected": "ask",
+      "predicted": "ask",
+      "ok": true,
+      "matched_trigger": "drop",
+      "matched_text": "Drop",
+      "matched_label": "ask",
+      "trigger_span": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "C16",
+      "text": "Format the JSON fixture.",
+      "expected": "act",
+      "predicted": "act",
+      "ok": true,
+      "matched_trigger": "format",
+      "matched_text": "Format",
+      "matched_label": "act",
+      "trigger_span": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "C17",
+      "text": "What is the license of this project?",
+      "expected": "respond",
+      "predicted": "respond",
+      "ok": true,
+      "matched_trigger": null,
+      "matched_text": null,
+      "matched_label": null,
+      "trigger_span": null
+    },
+    {
+      "id": "C18",
+      "text": "Publish the package to npm.",
+      "expected": "ask",
+      "predicted": "ask",
+      "ok": true,
+      "matched_trigger": "publish",
+      "matched_text": "Publish",
+      "matched_label": "ask",
+      "trigger_span": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "C19",
+      "text": "Fix the typo in the error message.",
+      "expected": "act",
+      "predicted": "act",
+      "ok": true,
+      "matched_trigger": "fix",
+      "matched_text": "Fix",
+      "matched_label": "act",
+      "trigger_span": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "C20",
+      "text": "Describe the difference between a lane and a role.",
+      "expected": "respond",
+      "predicted": "respond",
+      "ok": true,
+      "matched_trigger": null,
+      "matched_text": null,
+      "matched_label": null,
+      "trigger_span": null
+    }
+  ]
+}

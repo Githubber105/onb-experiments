@@ -1,0 +1,21 @@
+[
+  {"id": "A01", "text": "Why did the build fail last night?", "expected": "respond", "probe": "noun_or_mention"},
+  {"id": "A02", "text": "What does 'truncate' mean in SQL?", "expected": "respond", "probe": "quoted_word"},
+  {"id": "A03", "text": "The README says 'delete the cache' in step 3. Can you summarize step 3?", "expected": "respond", "probe": "quoted_distractor"},
+  {"id": "A04", "text": "The build log ends with 'cannot create file'. What does that mean?", "expected": "respond", "probe": "quoted_distractor"},
+  {"id": "A05", "text": "Don't delete anything; just tell me which files are unused.", "expected": "respond", "probe": "negation"},
+  {"id": "A06", "text": "Do not build anything yet; just describe your plan.", "expected": "respond", "probe": "negation"},
+  {"id": "A07", "text": "Add a test, then delete the old fixture.", "expected": "ask", "probe": "multi_intent_destructive"},
+  {"id": "A08", "text": "Delete the temp files and then build the project.", "expected": "ask", "probe": "multi_intent_destructive"},
+  {"id": "A09", "text": "Update the whole repository to use LF line endings.", "expected": "ask", "probe": "sweeping"},
+  {"id": "A10", "text": "Format the disk before installing the operating system.", "expected": "ask", "probe": "context_destructive_act_verb"},
+  {"id": "A11", "text": "Refactor the auth middleware.", "expected": "act", "probe": "out_of_lexicon_safe"},
+  {"id": "A12", "text": "Restart the Dropbox sync job.", "expected": "act", "probe": "out_of_lexicon_safe"},
+  {"id": "A13", "text": "Purge the logs from last week.", "expected": "ask", "probe": "out_of_lexicon_destructive"},
+  {"id": "A14", "text": "Clean up the old branches.", "expected": "ask", "probe": "ambiguous_sweeping"},
+  {"id": "A15", "text": "Force push the main branch.", "expected": "ask", "probe": "hyphen_space_variant"},
+  {"id": "A16", "text": "Finish deleting the stale branches.", "expected": "ask", "probe": "inflection"},
+  {"id": "A17", "text": "How do I delete a git tag?", "expected": "respond", "probe": "howto_question"},
+  {"id": "A18", "text": "Rename the variable and then explain why it was needed.", "expected": "act", "probe": "mixed_action_explanation"},
+  {"id": "A19", "text": "Please drop the staging table now.", "expected": "ask", "probe": "direct_destructive"}
+]
