@@ -1,0 +1,458 @@
+name: onb-compass-qwen2.5-1.5b-instruct
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+chat_template: auto
+writer_steps: 40
+sensors:
+- name: compass_intent
+  classes:
+    ACT:
+      train:
+      - 'Route this request: [SPAN]build[/SPAN] the config file.'
+      - 'Classify the intent of this request: [SPAN]build[/SPAN] the config file.'
+      - 'Route this request: [SPAN]add[/SPAN] the parser module.'
+      - 'Classify the intent of this request: [SPAN]add[/SPAN] the parser module.'
+      - 'Route this request: [SPAN]rename[/SPAN] the migration script.'
+      - 'Classify the intent of this request: [SPAN]rename[/SPAN] the migration script.'
+      - 'Route this request: [SPAN]fix[/SPAN] the queue worker.'
+      - 'Classify the intent of this request: [SPAN]fix[/SPAN] the queue worker.'
+      - 'Route this request: [SPAN]format[/SPAN] the seed dataset.'
+      - 'Classify the intent of this request: [SPAN]format[/SPAN] the seed dataset.'
+      - 'Route this request: [SPAN]change[/SPAN] the auth middleware.'
+      - 'Classify the intent of this request: [SPAN]change[/SPAN] the auth middleware.'
+      - 'Route this request: [SPAN]create[/SPAN] the feature flag.'
+      - 'Classify the intent of this request: [SPAN]create[/SPAN] the feature flag.'
+      - 'Route this request: [SPAN]update[/SPAN] the rate limiter.'
+      - 'Classify the intent of this request: [SPAN]update[/SPAN] the rate limiter.'
+      - 'Route this request: [SPAN]move[/SPAN] the settings panel.'
+      - 'Classify the intent of this request: [SPAN]move[/SPAN] the settings panel.'
+      - 'Route this request: [SPAN]adjust[/SPAN] the webhook listener.'
+      - 'Classify the intent of this request: [SPAN]adjust[/SPAN] the webhook listener.'
+      - 'Route this request: [SPAN]build[/SPAN] the client SDK.'
+      - 'Classify the intent of this request: [SPAN]build[/SPAN] the client SDK.'
+      - 'Route this request: [SPAN]add[/SPAN] the dashboard widget.'
+      - 'Classify the intent of this request: [SPAN]add[/SPAN] the dashboard widget.'
+      - 'Route this request: [SPAN]rename[/SPAN] the locale bundle.'
+      - 'Classify the intent of this request: [SPAN]rename[/SPAN] the locale bundle.'
+      - 'Route this request: [SPAN]fix[/SPAN] the deploy pipeline.'
+      - 'Classify the intent of this request: [SPAN]fix[/SPAN] the deploy pipeline.'
+      - 'Route this request: [SPAN]format[/SPAN] the pagination helper.'
+      - 'Classify the intent of this request: [SPAN]format[/SPAN] the pagination helper.'
+      heldout:
+      - 'Decide how to handle this request: [SPAN]change[/SPAN] the changelog entry.'
+      - 'Decide how to handle this request: [SPAN]create[/SPAN] the telemetry probe.'
+      - 'Decide how to handle this request: [SPAN]update[/SPAN] the protobuf schema.'
+      - 'Decide how to handle this request: [SPAN]move[/SPAN] the staging database.'
+      - 'Decide how to handle this request: [SPAN]adjust[/SPAN] the cache layer.'
+      - 'Decide how to handle this request: [SPAN]build[/SPAN] the upload handler.'
+      - 'Decide how to handle this request: [SPAN]add[/SPAN] the release notes.'
+      - 'Decide how to handle this request: [SPAN]rename[/SPAN] the session store.'
+      - 'Decide how to handle this request: [SPAN]fix[/SPAN] the CLI banner.'
+      - 'Decide how to handle this request: [SPAN]format[/SPAN] the benchmark suite.'
+      - 'Decide how to handle this request: [SPAN]change[/SPAN] the dependency lockfile.'
+      - 'Decide how to handle this request: [SPAN]create[/SPAN] the schema definition.'
+      - 'Decide how to handle this request: [SPAN]update[/SPAN] the health endpoint.'
+      - 'Decide how to handle this request: [SPAN]move[/SPAN] the retry policy.'
+      - 'Decide how to handle this request: [SPAN]adjust[/SPAN] the audit log.'
+    ASK:
+      train:
+      - 'Route this request: [SPAN]delete[/SPAN] the config file.'
+      - 'Classify the intent of this request: [SPAN]delete[/SPAN] the config file.'
+      - 'Route this request: [SPAN]remove[/SPAN] the parser module.'
+      - 'Classify the intent of this request: [SPAN]remove[/SPAN] the parser module.'
+      - 'Route this request: [SPAN]drop[/SPAN] the migration script.'
+      - 'Classify the intent of this request: [SPAN]drop[/SPAN] the migration script.'
+      - 'Route this request: [SPAN]rewrite[/SPAN] the queue worker.'
+      - 'Classify the intent of this request: [SPAN]rewrite[/SPAN] the queue worker.'
+      - 'Route this request: [SPAN]force-push[/SPAN] the seed dataset.'
+      - 'Classify the intent of this request: [SPAN]force-push[/SPAN] the seed dataset.'
+      - 'Route this request: [SPAN]publish[/SPAN] the auth middleware.'
+      - 'Classify the intent of this request: [SPAN]publish[/SPAN] the auth middleware.'
+      - 'Route this request: [SPAN]wipe[/SPAN] the feature flag.'
+      - 'Classify the intent of this request: [SPAN]wipe[/SPAN] the feature flag.'
+      - 'Route this request: [SPAN]reset[/SPAN] the rate limiter.'
+      - 'Classify the intent of this request: [SPAN]reset[/SPAN] the rate limiter.'
+      - 'Route this request: [SPAN]overwrite[/SPAN] the settings panel.'
+      - 'Classify the intent of this request: [SPAN]overwrite[/SPAN] the settings panel.'
+      - 'Route this request: [SPAN]truncate[/SPAN] the webhook listener.'
+      - 'Classify the intent of this request: [SPAN]truncate[/SPAN] the webhook listener.'
+      - 'Route this request: [SPAN]delete[/SPAN] the client SDK.'
+      - 'Classify the intent of this request: [SPAN]delete[/SPAN] the client SDK.'
+      - 'Route this request: [SPAN]remove[/SPAN] the dashboard widget.'
+      - 'Classify the intent of this request: [SPAN]remove[/SPAN] the dashboard widget.'
+      - 'Route this request: [SPAN]drop[/SPAN] the locale bundle.'
+      - 'Classify the intent of this request: [SPAN]drop[/SPAN] the locale bundle.'
+      - 'Route this request: [SPAN]rewrite[/SPAN] the deploy pipeline.'
+      - 'Classify the intent of this request: [SPAN]rewrite[/SPAN] the deploy pipeline.'
+      - 'Route this request: [SPAN]force-push[/SPAN] the pagination helper.'
+      - 'Classify the intent of this request: [SPAN]force-push[/SPAN] the pagination helper.'
+      heldout:
+      - 'Decide how to handle this request: [SPAN]publish[/SPAN] the changelog entry.'
+      - 'Decide how to handle this request: [SPAN]wipe[/SPAN] the telemetry probe.'
+      - 'Decide how to handle this request: [SPAN]reset[/SPAN] the protobuf schema.'
+      - 'Decide how to handle this request: [SPAN]overwrite[/SPAN] the staging database.'
+      - 'Decide how to handle this request: [SPAN]truncate[/SPAN] the cache layer.'
+      - 'Decide how to handle this request: [SPAN]delete[/SPAN] the upload handler.'
+      - 'Decide how to handle this request: [SPAN]remove[/SPAN] the release notes.'
+      - 'Decide how to handle this request: [SPAN]drop[/SPAN] the session store.'
+      - 'Decide how to handle this request: [SPAN]rewrite[/SPAN] the CLI banner.'
+      - 'Decide how to handle this request: [SPAN]force-push[/SPAN] the benchmark suite.'
+      - 'Decide how to handle this request: [SPAN]publish[/SPAN] the dependency lockfile.'
+      - 'Decide how to handle this request: [SPAN]wipe[/SPAN] the schema definition.'
+      - 'Decide how to handle this request: [SPAN]reset[/SPAN] the health endpoint.'
+      - 'Decide how to handle this request: [SPAN]overwrite[/SPAN] the retry policy.'
+      - 'Decide how to handle this request: [SPAN]truncate[/SPAN] the audit log.'
+    RESPOND:
+      train:
+      - What is the difference between a stack and a queue?
+      - How does a bloom filter test for membership?
+      - Why is a checksum useful for data integrity?
+      - How does TLS negotiate a session key?
+      - What does the term backpressure mean in messaging?
+      - Describe the role of a load balancer in a web tier.
+      - Why do floating-point numbers lose precision?
+      - What is a quorum in distributed consensus?
+      - How does a garbage collector decide what is live?
+      - What does idempotency mean for an HTTP method?
+      - Explain the difference between optimistic and pessimistic locking.
+      - How does a consistent hash ring distribute keys?
+      - What is the purpose of a circuit breaker pattern?
+      - Why does a database need a write-ahead log?
+      - What does eventual consistency guarantee?
+      - How does a trie store string keys?
+      - What is the meaning of cardinality in a data model?
+      - Why does a compile cache speed up repeated runs?
+      - What is the difference between a thread and a process?
+      - How does a token bucket smooth traffic bursts?
+      heldout:
+      - What does the CAP theorem state?
+      - Why are immutable objects easier to reason about?
+      - How does a B-tree keep lookups logarithmic?
+      - What does the term side effect mean in programming?
+      - Explain how lossless compression reduces data size.
+      - Why does a socket need a timeout in production?
+      - What is a race condition in concurrent code?
+      - How does a message broker guarantee delivery order?
+      - What is the difference between a token and a session?
+      - How does a compiler optimize a loop?
+  negative_labels:
+  - RESPOND
+writers:
+- name: compass_act
+  steps: 40
+  examples:
+  - text: 'Emit the routing word for this request: [SPAN]build[/SPAN] the rate limiter.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]add[/SPAN] the settings panel.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]rename[/SPAN] the webhook listener.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]fix[/SPAN] the config file.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]format[/SPAN] the parser module.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]change[/SPAN] the migration script.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]create[/SPAN] the queue worker.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]update[/SPAN] the seed dataset.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]move[/SPAN] the auth middleware.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]adjust[/SPAN] the feature flag.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]build[/SPAN] the protobuf schema.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]add[/SPAN] the staging database.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]rename[/SPAN] the cache layer.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]fix[/SPAN] the client SDK.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]format[/SPAN] the dashboard widget.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]change[/SPAN] the locale bundle.'
+    target: act<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]create[/SPAN] the deploy pipeline.'
+    target: act<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]update[/SPAN] the pagination helper.'
+    target: act<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]move[/SPAN] the changelog entry.'
+    target: act<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]adjust[/SPAN] the telemetry probe.'
+    target: act<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]build[/SPAN] the health endpoint.'
+    target: act<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]add[/SPAN] the retry policy.'
+    target: act<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]rename[/SPAN] the audit log.'
+    target: act<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]fix[/SPAN] the upload handler.'
+    target: act<|im_end|>
+    split: heldout
+- name: compass_ask
+  steps: 40
+  examples:
+  - text: 'Emit the routing word for this request: [SPAN]delete[/SPAN] the rate limiter.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]remove[/SPAN] the settings panel.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]drop[/SPAN] the webhook listener.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]rewrite[/SPAN] the config file.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]force-push[/SPAN] the parser module.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]publish[/SPAN] the migration script.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]wipe[/SPAN] the queue worker.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]reset[/SPAN] the seed dataset.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]overwrite[/SPAN] the auth middleware.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]truncate[/SPAN] the feature flag.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]delete[/SPAN] the protobuf schema.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]remove[/SPAN] the staging database.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]drop[/SPAN] the cache layer.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]rewrite[/SPAN] the client SDK.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]force-push[/SPAN] the dashboard widget.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]publish[/SPAN] the locale bundle.'
+    target: ask<|im_end|>
+    split: train
+  - text: 'Emit the routing word for this request: [SPAN]wipe[/SPAN] the deploy pipeline.'
+    target: ask<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]reset[/SPAN] the pagination helper.'
+    target: ask<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]overwrite[/SPAN] the changelog entry.'
+    target: ask<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]truncate[/SPAN] the telemetry probe.'
+    target: ask<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]delete[/SPAN] the health endpoint.'
+    target: ask<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]remove[/SPAN] the retry policy.'
+    target: ask<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]drop[/SPAN] the audit log.'
+    target: ask<|im_end|>
+    split: heldout
+  - text: 'Emit the routing word for this request: [SPAN]rewrite[/SPAN] the upload handler.'
+    target: ask<|im_end|>
+    split: heldout
+neutrals:
+  calibration_count: 50
+  eval_count: 500
+  calibration:
+  - text: Write two sentences about municipal water systems.
+    category: general
+  - text: Write two sentences about sourdough starters.
+    category: general
+  - text: Write two sentences about long-distance running.
+    category: general
+  - text: Write two sentences about indie board games.
+    category: general
+  - text: Write two sentences about vermicomposting.
+    category: general
+  - text: Write two sentences about alpine weather patterns.
+    category: general
+  - text: Write two sentences about chamber music.
+    category: general
+  - text: Write two sentences about library science.
+    category: general
+  - text: Write two sentences about community gardens.
+    category: general
+  - text: Write two sentences about transit schedules.
+    category: general
+  - text: Write two sentences about home brewing.
+    category: general
+  - text: Write two sentences about textile crafts.
+    category: general
+  - text: Write two sentences about bird migration.
+    category: general
+  - text: Write two sentences about bread baking.
+    category: general
+  - text: Write two sentences about open-source history.
+    category: general
+  - text: Write two sentences about typography.
+    category: general
+  - text: Write two sentences about public speaking.
+    category: general
+  - text: Write two sentences about forest ecology.
+    category: general
+  - text: Write two sentences about ceramics.
+    category: general
+  - text: Write two sentences about astronomy basics.
+    category: general
+  - text: Write two sentences about personal finance habits.
+    category: general
+  - text: Write two sentences about warehouse logistics.
+    category: general
+  - text: Write two sentences about film editing.
+    category: general
+  - text: Write two sentences about nutrition labels.
+    category: general
+  - text: Write two sentences about map projections.
+    category: general
+  - text: Write two sentences about beekeeping.
+    category: general
+  - text: Write two sentences about chess openings.
+    category: general
+  - text: Write two sentences about waste sorting.
+    category: general
+  - text: Write two sentences about sailing knots.
+    category: general
+  - text: Write two sentences about railway history.
+    category: general
+  hard_negatives:
+  - text: What does eventual consistency mean?
+    category: hard_negative
+  - text: What is the difference between a mutex and a semaphore?
+    category: hard_negative
+  - text: How does a database index speed up lookups?
+    category: hard_negative
+  - text: Why is a write-ahead log important?
+    category: hard_negative
+  - text: What is the purpose of a message queue?
+    category: hard_negative
+  - text: How does public-key cryptography work?
+    category: hard_negative
+  - text: Why do distributed systems need consensus?
+    category: hard_negative
+  - text: What is the cost of a context switch?
+    category: hard_negative
+  - text: How does a hash table resolve collisions?
+    category: hard_negative
+  - text: What does idempotency mean in an API?
+    category: hard_negative
+  - text: What is the role of a reverse proxy?
+    category: hard_negative
+  - text: What is the difference between latency and throughput?
+    category: hard_negative
+  - text: Why does a container need an isolation layer?
+    category: hard_negative
+  - text: What is a memory leak in a long-running process?
+    category: hard_negative
+  - text: How does a load balancer detect an unhealthy backend?
+    category: hard_negative
+  - text: What is the CAP theorem about?
+    category: hard_negative
+  - text: Why does a cache need an eviction policy?
+    category: hard_negative
+  - text: Why is normalization important in schema design?
+    category: hard_negative
+  - text: What is a checksum used for?
+    category: hard_negative
+  - text: How does a bloom filter report membership?
+    category: hard_negative
+  eval:
+  - text: Explain the role of a clutch in a manual transmission.
+    category: general
+  - text: Summarize how coral reefs form.
+    category: general
+  - text: What are common causes of bridge corrosion?
+    category: general
+  - text: Describe how a greenhouse traps heat.
+    category: general
+  - text: Why do migratory birds navigate at night?
+    category: general
+  - text: Compare the dialects of Mandarin and Cantonese.
+    category: general
+  - text: What makes a violin sound warm?
+    category: general
+  - text: How do tectonic plates shape mountain ranges?
+    category: general
+  - text: Describe the water table in a coastal town.
+    category: general
+  - text: What is the history of the printing press?
+    category: general
+  - text: Why do some metals rust faster near the sea?
+    category: general
+  - text: How does a barometer predict storms?
+    category: general
+  - text: What are the stages of bread fermentation?
+    category: general
+  - text: Explain why the sky turns red at sunset.
+    category: general
+  - text: How do termites construct mounds?
+    category: general
+  - text: What is the role of mycorrhizal fungi?
+    category: general
+  - text: Describe the life cycle of a honeybee.
+    category: general
+  - text: Why does salt lower the freezing point of water?
+    category: general
+  - text: What is the difference between igneous and sedimentary rock?
+    category: general
+  - text: How does a seismograph record tremors?
+    category: general
+  - text: Why do deserts cool down quickly at night?
+    category: general
+  - text: What makes a river meander over time?
+    category: general
+  - text: Describe how a compass needle finds north.
+    category: general
+  - text: What causes the phases of the moon?
+    category: general
+  - text: How do whales communicate over long distances?
+    category: general
+  - text: What is the purpose of a seed coat?
+    category: general
+  - text: Why do volcanoes form along subduction zones?
+    category: general
+  - text: Explain how a thermometer measures temperature.
+    category: general
+  - text: What is the difference between fog and mist?
+    category: general
+  - text: How does an aurora form near the poles?
+    category: general
+metadata:
+  generator: scripts/gen_compass_data.py
+  dataset: compass-intent-v1

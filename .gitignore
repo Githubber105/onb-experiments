@@ -1,0 +1,17 @@
+# [model used: opencode-go/deepseek-v4.1-flash]
+
+# Virtual environments
+.venv/
+
+# Local model / HF caches and downloaded weights
+hf-cache/
+.hf-cache/
+models/
+
+# Forge output bundles
+dist/
+
+# Python caches
+__pycache__/
+.pytest_cache/
+*.pyc

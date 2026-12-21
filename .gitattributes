@@ -1,0 +1,4 @@
+# [model used: opencode-go/deepseek-v4.1-flash]
+* text=auto eol=lf
+*.safetensors binary
+*.pt binary

@@ -1,0 +1,3 @@
+[submodule "vendor/open-neural-bus"]
+	path = vendor/open-neural-bus
+	url = https://github.com/jrvrc/open-neural-bus.git
