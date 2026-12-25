@@ -64,4 +64,4 @@ See `PLAN.md` for the full command sequence. Environment: Python 3.12, `torch 2.
 
 ## License
 
-No license is declared for the experiment code and artifacts. `vendor/open-neural-bus` is Apache-2.0; see its `LICENSE`.
+MIT, Copyright (c) 2026 Anakin Pagaling. See `LICENSE`. `vendor/open-neural-bus` is Apache-2.0; see its `LICENSE`.
